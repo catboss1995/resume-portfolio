@@ -1,0 +1,35 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+$hole: #101b58;
+$rule: rgb(70 96 165 / 0.6);
+
+.paper {
+  position: absolute; border-radius: 1.5px; color: t.$ink; font: 900 15px/1.35 t.$serif; padding: 13px;
+  @include m.lit; @include m.lifted;
+  > span { display: block; }
+  // 試算表：左側兩個打孔
+  &--sheet {
+    width: 210px; height: 270px; padding-left: 34px;
+    &::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 12px; background: radial-gradient(circle at 50% 50%, $hole 0 4.6px, rgb(0 0 0 / 0.25) 5px, transparent 5.8px) 0 30px / 12px 104px; }
+    &::after { content: ''; position: absolute; inset: 52px 12px 14px 34px; border: 1px solid $rule; background: linear-gradient(rgb(60 90 170 / 0.16) 0 0) 0 0 / 100% 19px no-repeat, repeating-linear-gradient($rule 0 0.7px, transparent 0.7px 19px), repeating-linear-gradient(90deg, $rule 0 0.7px, transparent 0.7px 42px); }
+  }
+  // 三聯單：左側連續報表孔與撕線
+  &--form {
+    width: 250px; height: 175px; padding-left: 32px;
+    &::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 20px; border-right: 1px dashed rgb(20 24 58 / 0.4); background: radial-gradient(circle at 50% 50%, $hole 0 3px, rgb(0 0 0 / 0.22) 3.4px, transparent 4.2px) 0 4px / 20px 17px; }
+    &::after { content: ''; position: absolute; inset: 50px 12px 14px 32px; border: 1px solid rgb(20 24 58 / 0.7); background: linear-gradient(rgb(20 24 58 / 0.7) 0 0) 34% 0 / 1px 100% no-repeat, repeating-linear-gradient(transparent 0 31px, rgb(20 24 58 / 0.7) 31px 32px); }
+  }
+  // 便利貼：上緣黏住、下緣翹起
+  &--note {
+    width: 150px; height: 150px; padding-top: 30px; border-radius: 1px 1px 2px 22px / 1px 1px 2px 9px; color: #1d2c86; font: 700 22px/1.35 t.$hand;
+    background-image: linear-gradient(180deg, rgb(40 30 0 / 0.13), rgb(255 255 255 / 0.1) 17%, rgb(255 255 255 / 0.02) 62%, rgb(255 255 255 / 0.42) 90%, rgb(40 30 0 / 0.12)), t.$paper;
+  }
+}
+.seal {
+  position: absolute; z-index: 1; right: 16px; bottom: 20px; width: 72px; height: 72px; display: grid; align-content: center; rotate: -16deg; opacity: 0.88;
+  border: 2.5px solid t.$seal; border-radius: 50%; color: t.$seal; font: 900 17px/1.15 t.$serif; text-align: center; box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px t.$seal;
+  @include m.mask(190px, 40px 90px);
+  span { display: block; }
+}
+.clip { position: absolute; z-index: 2; top: -15px; right: 24px; width: 19px; height: 52px; overflow: visible; filter: drop-shadow(1px 2px 1px rgb(4 7 35 / 0.45)); }

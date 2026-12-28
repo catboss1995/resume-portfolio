@@ -1,0 +1,53 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+@keyframes flip { from { transform: perspective(500px) rotateX(-95deg); opacity: 0; } }
+
+.work {
+  position: sticky; display: grid; align-items: center; min-height: 100vh; overflow: hidden; padding: 100px t.$gutter 70px; background: t.$felt 0 0 / 230px;
+  &::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(80% 90% at 76% 28%, rgb(255 255 255 / 0.36), rgb(255 255 255 / 0) 58%, rgb(20 10 30 / 0.2)); }
+  &::after { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(255 255 255 / 0.5); }
+  &__inner { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 80px); align-items: center; transform-origin: 50% 0; @include m.mobile { grid-template-columns: 1fr; } }
+  h2 { font-size: clamp(44px, 7vw, 108px); @include m.mobile { font-size: 52px; } }
+  p { margin-top: 20px; max-width: 27em; }
+  &__list {
+    margin-top: 24px; list-style: none;
+    li { padding: 12px 0; border-top: 1px solid rgb(20 24 58 / 0.5); line-height: 1.55; opacity: 0.68; transition: opacity 0.3s; &[data-on='true'] { opacity: 1; } }
+    strong { display: block; font: 900 21px/1.5 t.$serif; }
+  }
+  &--lumina { background-color: t.$lime; }
+  &--extensions { background-color: t.$pink; h2 { min-height: 2.28em; font-size: clamp(40px, 5.2vw, 82px); }
+    @include m.mobile { .work__inner > div:first-child { display: contents; } .fan { order: 1; } .work__list { order: 2; margin-top: 0; } } }
+  &--eloa { background-color: t.$oxblood; color: #fff; &::before { background: radial-gradient(70% 80% at 74% 40%, rgb(255 150 90 / 0.38), rgb(0 0 0 / 0) 60%, rgb(30 0 10 / 0.42)); } }
+}
+.flip { display: block; b { display: inline-block; transform-origin: 50% 100%; animation: flip 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; } }
+
+// 截圖裝在有厚度的螢幕裡：金屬邊、玻璃反光
+.window {
+  position: relative; width: 125%; padding: 9px; border-radius: 13px; rotate: 0deg; transform: rotate(-4deg); transform-origin: 50% 100%; will-change: transform;
+  background: linear-gradient(145deg, #4a4d57, #16171d 30%, #0c0d11 75%, #34363f);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24), inset 0 0 0 2.5px #08090c, 0 3px 4px rgb(15 12 30 / 0.4), 0 24px 34px -10px rgb(15 12 30 / 0.45), 0 70px 90px -30px rgb(15 12 30 / 0.6);
+  img { width: 100%; height: auto; border-radius: 5px; }
+  &::after { content: ''; position: absolute; inset: 9px; border-radius: 5px; pointer-events: none; background: linear-gradient(118deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.05) 27%, rgb(255 255 255 / 0) 27.3%); }
+  .work--eloa & { width: 122%; transform: rotate(3deg); }
+  // 手機：放大裁切重點區，字才看得清楚
+  @include m.mobile { width: 108%; margin: 14px 0 34px; img { aspect-ratio: 5 / 6; object-fit: cover; object-position: 0 0; } .work--eloa & { width: 108%; img { object-position: 60% 0; } } }
+}
+// 三張截圖都照原比例完整顯示，不裁切
+.fan {
+  position: relative; height: min(74vh, 640px); @include m.mobile { height: 430px; }
+  button {
+    position: absolute; top: 0; width: min(54%, 48vh); padding: 0; border: 0; border-radius: 9px; overflow: hidden; background: #fff; transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1), left 0.5s t.$snap; @include m.lifted(1.4, #3c0a1e);
+    &[data-slot='0'] { left: 23%; z-index: 3; }
+    &[data-slot='1'] { left: 47%; z-index: 2; transform: rotate(8deg) scale(0.9); }
+    &[data-slot='2'] { left: -1%; z-index: 1; transform: rotate(-8deg) scale(0.9); }
+    &:not([data-slot='0']):hover { transform: rotate(0) scale(0.94); }
+    @include m.mobile {
+      width: 78%;
+      &[data-slot='0'] { left: 11%; }
+      &[data-slot='1'] { left: 24%; transform: rotate(6deg) scale(0.9); }
+      &[data-slot='2'] { left: -2%; transform: rotate(-6deg) scale(0.9); }
+    }
+  }
+  img { width: 100%; height: auto; }
+}

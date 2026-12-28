@@ -1,0 +1,102 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+$shade: #05092d;
+
+@keyframes rise { from { transform: translateY(110%) rotate(4deg); } }
+
+.rise {
+  display: block; overflow: hidden; padding-bottom: 0.08em;
+  b { display: block; animation: rise 0.9s 0.15s t.$snap both; }
+  & + & b { animation-delay: 0.3s; }
+}
+.beat p:not(.display) { margin-top: 20px; max-width: 30em; }
+
+// 沒有動畫時：標題在上、平台在下，內容完整
+.desk {
+  position: relative; background: t.$yellow t.$felt 0 0 / 230px;
+  &__stage { position: relative; overflow: hidden; padding: 110px t.$gutter 80px; }
+  &:not(.is-live) .button { background-color: t.$ink; color: #fff; }
+}
+
+.platform {
+  position: relative; width: min(780px, 100%); margin-top: 48px;
+  &__sheet { position: absolute; inset: 0; border-radius: 5px; background-color: t.$white; @include m.lit(0.5, 0.05); @include m.lifted(1.4, #462600); }
+  &__body { position: relative; padding: 22px; @include m.mobile { padding: 13px; } }
+  &__bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgb(20 24 58 / 0.22);
+    strong { font: 900 20px/1.4 t.$serif; }
+  }
+  &__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; @include m.mobile { gap: 7px; } }
+  &__col { display: grid; gap: 10px; align-content: start; h3 { font-size: 16px; line-height: 1.4; } }
+  &__note { margin-top: 14px; font-size: 13px; line-height: 1.5; }
+}
+.switch {
+  display: flex; padding: 3px; border-radius: 4px; background: #e4e5ea; box-shadow: inset 0 1px 3px rgb(20 24 58 / 0.28);
+  button {
+    min-height: 42px; padding: 0 20px; border: 0; border-radius: 3px; background: none; font-weight: 700;
+    &[aria-pressed='true'] { background: t.$ink linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0)); color: #fff; box-shadow: 0 1px 2px rgb(20 24 58 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.2); }
+  }
+}
+.card {
+  position: relative; height: 92px; padding: 11px 12px; border-radius: 1.5px; font: 900 15px/1.4 t.$serif;
+  @include m.lit; @include m.lifted(0.25, #14183a);
+  small { display: block; margin-top: 3px; font: 400 13px/1.4 t.$sans; }
+  &__cover {
+    position: absolute; inset: 0; display: grid; place-items: center; border-radius: 1.5px; background-color: #1a1e3e; color: #fff; font: 500 14px/1.3 t.$sans;
+    clip-path: inset(0 100% 0 0); transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--order) * 45ms);
+    @include m.lit(0.2, 0.3);
+    [data-view='outside'] & { clip-path: inset(0); }
+  }
+  @include m.mobile { height: 82px; padding: 8px; font-size: 13px; small { font-size: 12px; } }
+}
+
+.is-live {
+  height: 560vh;
+  .desk__stage {
+    position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; background-color: t.$blue;
+    background-image: radial-gradient(80% 90% at 26% 8%, rgb(120 150 255 / 0.42), rgb(10 16 70 / 0) 55%, rgb(4 8 40 / 0.55)), t.$felt; background-size: auto, 230px;
+  }
+  .desk__field {
+    position: absolute; inset: 0; clip-path: circle(0); background-color: t.$yellow;
+    background-image: radial-gradient(90% 90% at 30% 10%, rgb(255 255 255 / 0.36), rgb(255 255 255 / 0) 60%, rgb(90 40 0 / 0.2)), t.$felt; background-size: auto, 230px;
+  }
+  // 窗邊斜射進來的光
+  .desk__light {
+    position: absolute; z-index: 4; inset: -10%; pointer-events: none;
+    background: linear-gradient(112deg, rgba($shade, 0.5) 0 14%, rgba($shade, 0) 23% 36%, rgba($shade, 0.34) 40% 42.5%, rgba($shade, 0) 47% 61%, rgba($shade, 0.3) 65% 67%, rgba($shade, 0) 72% 84%, rgba($shade, 0.42) 96%);
+  }
+  .desk__skip { position: absolute; z-index: 6; right: clamp(20px, 4vw, 56px); bottom: 22px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: rgb(16 20 56 / 0.82); color: #fff; font-size: 15px; }
+  .paper, .card { will-change: transform; }
+  .paper { z-index: 2; left: 0; top: 0; }
+  .card { @include m.lifted; &.is-settled { @include m.lifted(0.25, #14183a); } }
+  .beat {
+    position: absolute; z-index: 5; left: t.$gutter; opacity: 0; visibility: hidden;
+    &--open { top: 50%; color: #fff; }
+    &--mess, &--sort { left: 0; right: 0; text-align: center; color: #fff; }
+    &--mess {
+      top: 50%;
+      // 兩條紙帶，把句子壓在紙堆上
+      span { display: block; width: fit-content; margin: 0 auto; padding: 0.06em 0.34em 0.14em; background-color: t.$white; color: t.$ink; rotate: -1.6deg; @include m.lit(0.4, 0.08); @include m.lifted; }
+      span + span { margin-top: -0.04em; rotate: 0.9deg; translate: 0.5em 0; }
+      .display { @include m.mobile { font-size: 9.6vw; } }
+    }
+    &--sort { top: 15%; }
+    &--done { top: 50%; width: min(33vw, 480px); h2 { font-size: clamp(34px, 4.4vw, 72px); } }
+  }
+  .platform {
+    position: absolute; z-index: 4; right: t.$gutter; top: 50%; margin: 0; width: min(54vw, 780px); transform: translateY(-50%); pointer-events: none;
+    &.is-ready { pointer-events: auto; }
+    &__sheet, &__bar, &__col h3, &__note { opacity: 0; }
+  }
+  @include m.mobile {
+    .beat--open { top: 36%; right: 20px; }
+    .beat--mess { top: 46%; }
+    .beat--done { top: 76px; right: 20px; width: auto; transform: none !important; h2 { font-size: 30px; br { display: none; } } p { margin-top: 8px !important; font-size: 15px; line-height: 1.55; } .button { display: none; } }
+    .platform { left: 16px; right: 20px; top: auto; bottom: clamp(24px, 6svh, 76px); width: auto; transform: none; }
+    // 矮螢幕（App 內開啟約 640px 高）卡片跟著縮，避免壓到上面的文字
+    .switch button { @media (max-width: 350px) { padding: 0 12px; } }
+    .beat--done p { @media (max-height: 620px) { display: none; } }
+    .card { height: clamp(58px, 10.4svh, 82px); padding: 6px 8px; line-height: 1.3; }
+  }
+}

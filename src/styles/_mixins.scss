@@ -1,0 +1,22 @@
+@use 'tokens' as t;
+
+@mixin mobile { @media (max-width: t.$mobile) { @content; } }
+
+// 所有物件共用同一個光源：左上打光，右下收暗
+@mixin lit($light: 0.5, $dark: 0.1, $texture: t.$paper) {
+  background-image: linear-gradient(158deg, rgba(#fff, $light), rgb(255 255 255 / 0.05) 40%, rgba(#14143c, $dark)), $texture;
+  background-size: auto, 250px; // 縮細壓紋，看起來才像紙不像皮革
+}
+// 三層陰影：接觸面、近距離、環境，數字越大離桌面越高
+@mixin lifted($height: 1, $rgb: #040723) {
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.5),
+    0 0.5px 0 rgba($rgb, 0.35),
+    0 (2px * $height) (3px * $height) rgba($rgb, 0.3),
+    0 (12px * $height) (18px * $height) (-3px * $height) rgba($rgb, 0.34),
+    0 (30px * $height) (44px * $height) (-12px * $height) rgba($rgb, 0.42);
+}
+@mixin mask($size: 420px, $at: 0 0) {
+  -webkit-mask: t.$inkmask $at / $size;
+  mask: t.$inkmask $at / $size;
+}

@@ -1,0 +1,6 @@
+{
+  // Cloudflare 部署設定：dist 整個資料夾當靜態網站
+  "name": "resume-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

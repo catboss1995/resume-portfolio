@@ -1,0 +1,18 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+.contact {
+  position: relative; overflow: hidden; padding: 120px t.$gutter 0; background-color: t.$blue; color: #fff;
+  background-image: radial-gradient(90% 60% at 24% 0, rgb(120 150 255 / 0.38), rgb(0 0 0 / 0) 60%, rgb(4 8 40 / 0.5)), t.$felt; background-size: auto, 230px;
+  &__mail { display: inline-block; margin: 26px 0 14px; font: 700 clamp(22px, 3.4vw, 46px) / 1.5 t.$sans; }
+  &__pile {
+    position: relative; height: 330px; margin-top: 40px;
+    > p { position: absolute; inset: 120px 0 auto; text-align: center; color: t.$yellow; font: 700 clamp(22px, 3vw, 40px) / 1.4 t.$hand; }
+    .paper { cursor: grab; touch-action: pan-y; user-select: none; &:active { cursor: grabbing; } @include m.mobile { scale: 0.8; } }
+  }
+  &__name {
+    margin: 0 -5vw -0.12em; overflow: hidden; color: #eef0f6; font: 900 31vw/0.95 t.$serif; text-align: center; white-space: nowrap;
+    b { display: inline-block; transition: transform 0.9s cubic-bezier(0.16, 1.2, 0.3, 1); &:nth-child(2) { transition-delay: 0.12s; } &:nth-child(3) { transition-delay: 0.24s; } }
+    &.is-waiting b { transform: translateY(105%); }
+  }
+}

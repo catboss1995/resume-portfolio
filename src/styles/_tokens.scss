@@ -1,0 +1,23 @@
+
+// 配色來自三聯單與複寫紙：複寫藍、黃聯、粉紅聯、白聯、印泥紅
+$blue: #1b2f8c;
+$yellow: #efb92c;
+$pink: #e6a3af;
+$lime: #c6cf72;
+$oxblood: #9f2418;
+$ink: #14183a;
+$white: #fbfbf9;
+$seal: #b3221a;
+$papers: ('white': #fafaf7, 'yellow': #f3d56e, 'pink': #efb3bd, 'blue': #c0d0ea);
+
+$sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+$serif: 'Noto Serif TC', 'Songti TC', PMingLiU, serif;
+$hand: 'LXGW WenKai TC', cursive;
+
+$gutter: clamp(20px, 5vw, 80px);
+$mobile: 820px;
+$snap: cubic-bezier(0.16, 1, 0.3, 1);
+
+$paper: url('../assets/paper.webp');
+$felt: url('../assets/felt.webp');
+$inkmask: url('../assets/ink.webp');
