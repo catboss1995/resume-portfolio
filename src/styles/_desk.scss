@@ -16,7 +16,7 @@ $shade: #05092d;
 .desk {
   position: relative; background: t.$yellow t.$felt 0 0 / 230px;
   &__stage { position: relative; overflow: hidden; padding: 110px t.$gutter 80px; }
-  &__portrait { display: block; width: min(240px, 60%); margin-top: 32px; border: 11px solid t.$white; aspect-ratio: 5 / 6; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+  &__portrait { display: block; width: min(240px, 60%); margin-top: 32px; border: 11px solid t.$white; aspect-ratio: 5 / 6; object-fit: cover; }
   &:not(.is-live) .button { background-color: t.$ink; color: #fff; }
 }
 

@@ -3,11 +3,11 @@ import hf from '../assets/hf.webp'
 import lumina from '../assets/lumina-fin.webp'
 import lumitr from '../assets/lumitr.webp'
 import pin from '../assets/pin.webp'
-import portrait from '../assets/portrait.svg'
+import portrait from '../assets/portrait.webp'
 
 export const shots = { lumina, eloa }
 export const resumePdf = 'https://drive.google.com/uc?export=download&id=19_5teH87womX3jTy9yj36lbxuCoI1ech'
-/** 個人照：換照片時改這裡的檔案就好，直式、臉在上半部，建議 800×960 以上 */
+/** 個人照：換照片時改這裡的檔案就好，直式、臉在上半部，800×960 */
 export const portraitPhoto = { src: portrait, alt: '連璽臻的照片' }
 export const email = 'catboss1995@aol.com'
 
@@ -70,7 +70,7 @@ export const papers: PaperData[] = [
   { kind: 'form', tone: 'blue', text: '資料調閱單', pile: 2 },
   { kind: 'note', tone: 'yellow', text: '例會改\n週四', pile: 0 },
   // 照片固定放最後一張：疊在所有紙的最上面
-  { kind: 'photo', tone: 'white', text: '連璽臻', pile: 1, clip: true },
+  { kind: 'photo', tone: 'white', text: '嗨，我是璽臻', pile: 1, clip: true },
 ]
 /** 頁尾還沒收的紙：[papers 的索引, left %, top px, 角度] */
 export const leftovers: [number, number, number, number][] = [
