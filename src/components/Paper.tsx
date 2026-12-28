@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react'
-import type { PaperData } from '../data/content'
+import { portraitPhoto, type PaperData } from '../data/content'
 
 const Lines = ({ text }: { text: string }) => text.split('\n').map((line) => <span key={line}>{line}</span>)
 
 export function Paper({ paper, style, turn }: { paper: PaperData; style?: CSSProperties; turn?: number }) {
   return (
-    <div className={`paper paper--${paper.kind} tone-${paper.tone}`} style={style} data-turn={turn} aria-hidden="true">
+    <div className={`paper paper--${paper.kind} tone-${paper.tone}`} style={style} data-turn={turn} aria-hidden={paper.kind !== 'photo'}>
+      {paper.kind === 'photo' && <img src={portraitPhoto.src} alt={portraitPhoto.alt} />}
       <Lines text={paper.text} />
       {paper.seal && <b className="seal"><Lines text={paper.seal} /></b>}
       {paper.clip && (

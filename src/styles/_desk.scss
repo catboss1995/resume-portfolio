@@ -16,6 +16,7 @@ $shade: #05092d;
 .desk {
   position: relative; background: t.$yellow t.$felt 0 0 / 230px;
   &__stage { position: relative; overflow: hidden; padding: 110px t.$gutter 80px; }
+  &__portrait { display: block; width: min(240px, 60%); margin-top: 32px; border: 11px solid t.$white; aspect-ratio: 5 / 6; object-fit: cover; filter: grayscale(1) contrast(1.08); }
   &:not(.is-live) .button { background-color: t.$ink; color: #fff; }
 }
 
@@ -69,6 +70,7 @@ $shade: #05092d;
   .desk__skip { position: absolute; z-index: 6; right: clamp(20px, 4vw, 56px); bottom: 22px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: rgb(16 20 56 / 0.82); color: #fff; font-size: 15px; }
   .paper, .card { will-change: transform; }
   .paper { z-index: 2; left: 0; top: 0; }
+  .paper--photo { z-index: 4; }
   .card { @include m.lifted; &.is-settled { @include m.lifted(0.25, #14183a); } }
   .beat {
     position: absolute; z-index: 5; left: t.$gutter; opacity: 0; visibility: hidden;

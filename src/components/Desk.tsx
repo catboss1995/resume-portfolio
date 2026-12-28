@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { papers, resumePdf } from '../data/content'
+import { papers, portraitPhoto, resumePdf } from '../data/content'
 import { prefersCalm } from '../lib/motion'
 import { createDeskScene } from '../scenes/deskScene'
 import { Paper } from './Paper'
@@ -30,10 +30,12 @@ export function Desk() {
               <p>我為新光醫院深耕計畫做的內外網平台。按「部外」，只給同仁看的內容就會蓋起來。</p>
               <a className="button button--dark" href="#work">看其他作品</a>
             </div>
-            {papers.map((paper) => <Paper key={paper.text} paper={paper} />)}
+            {papers.filter((p) => p.kind !== 'photo').map((paper) => <Paper key={paper.text} paper={paper} />)}
           </>
         )}
+        {!live && <img className="desk__portrait" src={portraitPhoto.src} alt={portraitPhoto.alt} />}
         <Platform />
+        {live && papers.filter((p) => p.kind === 'photo').map((paper) => <Paper key={paper.text} paper={paper} />)}
         {live && <><div className="desk__light" /><button className="desk__skip" type="button">跳過動畫</button></>}
       </div>
     </header>
